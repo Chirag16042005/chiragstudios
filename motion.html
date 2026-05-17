@@ -1,0 +1,831 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Motion Graphics | Chirag Studios</title>
+  <link rel="stylesheet" href="styles.css">
+    <link rel="icon" type="image/png" href="assets/fav/favicon-16x16.png" />
+    <style>
+      /* Push page content down to clear fixed navbar */
+body {
+  padding-top: 90px; /* adjust between 90px–140px depending on navbar height */
+}
+
+  /* Project section */
+.project-parrot-ai {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  max-width: 1200px;
+  margin: 100px auto 80px auto;
+  gap: 3rem; /* add gap for spacing */
+  padding: 0 3rem;
+}
+
+.project-left {
+  flex: 1 1 45%;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  max-width: 45%; /* constrain width */
+}
+
+.project-left h1.single-line-title {
+  font-family: "Landour", serif;
+  font-size: 4.5rem; /* reduce font size */
+  font-weight: 900;
+  margin-bottom: 1.8rem;
+  white-space: normal; /* allow wrapping */
+  letter-spacing: -1px;
+}
+
+.project-left h1 {
+  font-family: "Landour", serif;
+  font-size: 6.5rem;
+  font-weight: 900;
+  line-height: 1.2;
+  margin-bottom: 2rem;
+}
+
+.project-intro-tag {
+  font-weight: 700;
+  font-size: 1rem;
+  display: inline-block;
+  border: 1px solid black;
+  padding: 0.4rem 1rem;
+  border-radius: 30px;
+  cursor: default;
+  user-select: none;
+  letter-spacing: 0.1rem;
+  margin-top: 0.5rem;
+}
+
+.project-right {
+  flex: 1 1 50%;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start; /* align left */
+  text-align: left; /* text left aligned */
+  font-family: "Landour", serif;
+  font-size: 1.12rem;
+  color: #222;
+  line-height: 1.6;
+  font-weight: 400;
+  max-width: 50%; /* constrain width */
+  padding-left: 1rem; /* little padding */
+}
+
+.project-right p {
+  margin-bottom: 1.6rem;
+  max-width: 100%; /* allow max use */
+  word-break: break-word; /* prevent overflow */
+}
+
+.single-line-title {
+  font-family: "Landour", serif;
+  font-size: 6rem;
+  font-weight: 900;
+  letter-spacing: -1.5px;
+  margin-bottom: 1.5rem;
+  white-space: nowrap;
+  text-align: left;
+}
+
+.intro-btn {
+  font-size: 1rem;
+  padding: 0.45rem 1.6rem;
+  border-radius: 30px;
+  font-weight: 700;
+  border: 1px solid #111;
+  background: none;
+  margin-top: 1rem;
+  letter-spacing: 0.02rem;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.06);
+  display: flex;
+  align-items: center;
+  text-align: left;
+}
+
+.intro-icon {
+  font-size: 1.25rem;
+  color: #000000;
+  margin-right: 0.7rem;
+}
+/* Graphics gallery */
+.graphics-gallery {
+  width: 100vw;
+  max-width: 1920px;
+  margin: 0 auto 64px auto;
+  padding: 0 2rem; /* added horizontal padding */
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 64px; /* increased gap between videos */
+}
+
+.gallery-item {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  max-width: 1440px; /* constrain max width */
+  padding: 0 1rem; /* horizontal padding inside each gallery item */
+}
+
+.gallery-item video {
+  width: 100%;
+  max-width: 1400px;
+  aspect-ratio: 16 / 9;
+  height: auto;
+  object-fit: contain;
+  border-radius: 16px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.14);
+  background: #000;
+  display: block;
+  max-height: 90vh;
+}
+
+.gallery-item p {
+  margin-top: 20px;
+  font-size: 1.17rem;
+  color: #444;
+  text-align: left;
+  max-width: 80%;
+  line-height: 1.5;
+}
+
+/* Row gallery */
+.row-gallery {
+  max-width: 780px;
+  margin: 50px auto 70px auto;
+  display: flex;
+  flex-direction: row;
+  gap: 60px;
+  justify-content: center;
+}
+
+.row-gallery-img {
+  width: 360px;
+  height: 360px;
+  object-fit: cover;
+  border-radius: 18px;
+  box-shadow: 0 8px 32px rgba(0,0,0,0.1);
+  background: #fafafa;
+  transition: transform 0.3s ease;
+}
+
+.row-gallery-img:hover {
+  transform: scale(1.05);
+}
+
+/* Video section */
+.website-main-video {
+  max-width: 1200px;
+  margin: 60px auto 60px auto;
+  display: flex;
+  justify-content: center;
+}
+
+.website-video {
+  width: 100%;
+  max-width: 1200px;
+  aspect-ratio: 16 / 9;
+  border-radius: 24px;
+  box-shadow: 0 8px 32px rgba(0,0,0,0.08);
+  background: #000;
+  display: block;
+}
+
+/* Final thoughts */
+.final-thoughts-section {
+  max-width: 1200px;
+  margin: 80px auto 70px auto;
+  padding: 0;
+}
+
+.final-thoughts-content {
+  display: flex;
+  max-width: 1200px;
+  margin: 0 auto;
+  align-items: flex-start;
+  gap: 0;
+  padding: 0;
+}
+
+.final-thoughts-left {
+  flex: 1 1 35%;
+  display: flex;
+  align-items: flex-start;
+  justify-content: flex-start;
+}
+
+.final-btn {
+  font-size: 1.17rem;
+  padding: 0.45rem 1.7rem;
+  border-radius: 30px;
+  font-weight: 700;
+  border: 1px solid #222;
+  background: none;
+  margin-top: 7px;
+  display: flex;
+  align-items: center;
+}
+
+.final-icon {
+  font-size: 1.2rem;
+  margin-right: 0.7rem;
+  font-weight: bold;
+}
+
+.final-thoughts-right {
+  flex: 1 1 65%;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  text-align: right;
+}
+
+.final-thoughts-right h2 {
+  font-size: 1.5rem;
+  font-weight: 600;
+  margin-bottom: 1.05rem;
+  line-height: 1.25;
+  max-width: 530px;
+}
+
+.final-thoughts-right p {
+  font-size: 1.03rem;
+  color: #757575;
+  max-width: 470px;
+}
+
+/* Responsive adjustments */
+@media (max-width: 900px) {
+  .project-parrot-ai {
+    flex-direction: column;
+    gap: 2rem;
+    margin: 40px 1rem;
+    padding: 0 1rem;
+  }
+  .project-left,
+  .project-right {
+    align-items: flex-start !important;
+    text-align: left !important;
+  }
+  .project-left h1.single-line-title {
+    font-size: 4rem;
+  }
+  .project-right p {
+    max-width: 100%;
+    font-size: 1rem;
+  }
+  .graphics-gallery {
+    max-width: 98vw;
+  }
+  .graphics-gallery .gallery-item {
+    width: 90vw;
+    max-width: 340px;
+  }
+  .gallery-item img {
+    border-radius: 12px;
+    max-height: 38vh;
+  }
+  .footer-content {
+    flex-direction: column;
+    padding: 0 1rem;
+    gap: 14px;
+  }
+  .final-thoughts-section,
+  .final-thoughts-content {
+    max-width: 99vw;
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .final-thoughts-right {
+    text-align: left;
+    align-items: flex-start;
+    margin-top: 20px;
+  }
+  .final-btn {
+    margin-bottom: 18px;
+  }
+}
+
+@media (max-width: 600px) {
+  body {
+    font-size: 0.95rem;
+  }
+  .project-left h1.single-line-title {
+    font-size: 2.5rem;
+    margin-bottom: 12px;
+  }
+  .gallery-item p {
+    font-size: 1rem;
+    max-width: 98vw;
+  }
+  .gallery-item img {
+    border-radius: 10px;
+    max-height: 25vh;
+  }
+  .graphics-gallery .gallery-item {
+    width: 100%;
+    max-width: 99vw;
+  }
+}
+
+@media (max-width: 480px) {
+  .row-gallery {
+    flex-direction: column;
+    gap: 24px;
+    max-width: 90vw;
+  }
+  .row-gallery-img {
+    width: 100%;
+    height: auto;
+    max-width: 90vw;
+  }
+  .gallery-item p {
+    text-align: left;
+  }
+}
+
+/* Footer */
+.footer {
+  background: #111;
+  color: #fff;
+  padding: 60px 0 30px 0;
+  margin-top: 0;
+}
+
+.footer-content {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 40px;
+  padding: 0 4vw;
+}
+
+.footer-col {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  min-width: 180px;
+}
+
+.footer-contact {
+  font-size: 1.65rem;
+  font-family: "Landour", serif;
+  font-weight: 700;
+  justify-content: center;
+}
+
+.footer-email-dot {
+  color: #fff;
+  font-size: 1.15rem;
+  margin-right: 7px;
+  position: relative;
+  top: -2px;
+}
+
+.footer-email {
+  text-decoration: underline;
+  color: #fff;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.footer-email {
+  font-size: 1.09rem;
+  word-break: break-all;
+}
+.footer-nav-title {
+  font-size: 1rem;
+  font-weight: 600;
+  color: #cccccc;
+  margin-bottom: 6px;
+}
+
+.footer-nav a,
+.footer-social a {
+  color: #fff;
+  text-decoration: none;
+  font-size: 1.05rem;
+  margin-bottom: 2px;
+  transition: color 0.18s;
+}
+.footer-nav a:hover,
+.footer-social a:hover {
+  color: #e7e7e7;
+  text-decoration: underline;
+}
+.footer-contact,
+.footer-nav,
+.footer-social {
+  word-break: break-word;
+  font-size: 1.03rem;
+}
+.footer-brand {
+  margin: 60px 0 22px 0;
+  text-align: center;
+}
+
+.footer-logo {
+  font-family: "Landour", serif;
+  font-weight: 700;
+  font-size: 3.3rem;
+  color: #cccccc;
+}
+
+.footer-r {
+  font-size: 1.6rem;
+  vertical-align: super;
+  color: #cccccc;
+}
+
+.footer-studio {
+  display: block;
+  font-family: "Landour", serif;
+  font-size: 2rem;
+  font-weight: 400;
+  margin-top: -14px;
+  color: #cccccc;
+}
+
+.footer-bottom {
+  text-align: center;
+  color: #cccccc;
+  margin-top: 4px;
+  font-size: 0.93rem;
+}
+
+@media (max-width: 900px) {
+  .footer-content {
+    flex-direction: column;
+    align-items: center; /* Center the columns horizontally */
+    padding: 0 5vw;
+    gap: 30px;
+    text-align: center; /* Center footer text */
+  }
+  .footer-col {
+    align-items: center; /* Center content in each column */
+    width: 100%;         /* Take full available width if needed */
+    min-width: unset;
+  }
+}
+/* === Fix Chatbot Alignment (Studio Page Only) === */
+.chatbot-toggle {
+  position: fixed !important;
+  bottom: 25px !important;
+  right: 25px !important;
+  z-index: 9999 !important;
+  transform: none !important;
+}
+
+.chatbot-widget {
+  position: fixed !important;
+  bottom: 100px !important;
+  right: 25px !important;
+  z-index: 9998 !important;
+  transform: none !important;
+}
+/* ===== Universal Responsive Refinements ===== */
+@media (max-width: 1024px) {
+  .project-parrot-ai {
+    padding: 0 2rem;
+    margin: 80px auto 60px auto;
+    gap: 2rem;
+  }
+  .project-left h1.single-line-title {
+    font-size: 4rem;
+    line-height: 1.1;
+  }
+  .project-right p {
+    font-size: 1.05rem;
+    line-height: 1.6;
+  }
+}
+
+@media (max-width: 768px) {
+  .project-parrot-ai {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 0 1.5rem;
+    gap: 1.8rem;
+  }
+
+  .project-left h1.single-line-title {
+    font-size: 3rem;
+    margin-bottom: 1rem;
+  }
+
+  .intro-btn {
+    font-size: 0.95rem;
+    padding: 0.4rem 1.4rem;
+  }
+
+  .graphics-gallery {
+    padding: 0 1rem;
+    gap: 48px;
+  }
+
+  .gallery-item video {
+    border-radius: 12px;
+    max-height: 60vh;
+  }
+
+  .gallery-item p {
+    font-size: 1rem;
+    line-height: 1.55;
+    max-width: 90%;
+  }
+
+  .footer-content {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    padding: 0 5vw;
+    gap: 30px;
+  }
+
+  .footer-col {
+    align-items: center;
+  }
+}
+
+@media (max-width: 600px) {
+  .project-parrot-ai {
+    margin: 100px 1rem;
+    padding: 0;
+    gap: 1.2rem;
+  }
+
+  .project-left h1.single-line-title {
+    font-size: 2.3rem;
+    line-height: 1.2;
+  }
+
+  .project-right p {
+    font-size: 0.95rem;
+    max-width: 100%;
+    line-height: 1.5;
+  }
+
+  .gallery-item video {
+    border-radius: 10px;
+    max-height: 40vh;
+  }
+
+  .gallery-item p {
+    font-size: 0.95rem;
+    padding: 0 0.5rem;
+  }
+
+}
+/* Breadcrumbs Navigation */
+.breadcrumbs {
+  max-width: 1200px;
+  margin: 40px auto 0 auto;
+  padding: 0 3rem;
+  font-family: "Landour", serif;
+  font-size: 0.95rem;
+  color: #777;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.breadcrumbs a {
+  text-decoration: none;
+  color: #444;
+  font-weight: 500;
+  transition: color 0.25s ease;
+}
+
+.breadcrumbs a:hover {
+  color: #000;
+}
+
+.breadcrumbs span.current {
+  color: #111;
+  font-weight: 600;
+}
+
+/* Responsive */
+@media (max-width: 600px) {
+  .breadcrumbs {
+    padding: 0 1.5rem;
+    font-size: 0.85rem;
+  }
+}
+/* Ensure breadcrumbs stay visible below navbar */
+@media (max-width: 900px) {
+  .breadcrumbs {
+    margin-top: 150px; /* pushes below mobile navbar */
+  }
+}
+
+   </style>
+    </head>
+<body>
+  <!-- Navbar -->
+  <header class="navbar">
+    <div class="logo">
+      <a href="index.html">
+      <img src="assets/Chirag_logo_W.png" alt="Chirag Studios Logo">
+    </a>
+  </div>
+    <nav>
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="studio.html">Studio</a></li>
+        <li><a href="projects.html">Projects</a></li>
+
+      </ul>
+    </nav>
+    <a href="contact.html" class="btn get-started">Contact</a>
+    <div class="menu-toggle" id="menu-toggle">&#9776;</div>
+  </header>
+<!-- Mobile Menu Overlay -->
+<div id="mobile-menu" aria-hidden="true">
+  <div class="mobile-menu-content">
+    <button id="close-menu" class="close-btn">×</button>
+    <ul>
+      <li><a href="index.html">Home</a></li>
+      <li><a href="studio.html">Studio</a></li>
+      <li><a href="projects.html">Projects</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+  </div>
+</div>
+<!-- Breadcrumbs -->
+<nav class="breadcrumbs">
+  <a href="index.html">Home</a>
+  <span>/</span>
+  <a href="studio.html">Studio</a>
+  <span>/</span>
+    <span class="current">Motion Graphics</span>
+  </nav>
+  <!-- Parrot AI Project Section -->
+<section class="project-parrot-ai">
+  <div class="project-left">
+    <h1 class="single-line-title">Motion Graphics.</h1>
+    <button class="intro-btn">
+      <span class="intro-icon">●</span>
+      Introduction
+    </button>
+  </div>
+  <div class="project-right">
+    <p>
+      Dive into a dynamic gallery of motion graphics, showcasing kinetic typography, logo animations, product reveals, and creative brand sequences crafted for diverse projects and clients.
+    </p>
+    <p>
+      Each video combines design, movement, and storytelling—demonstrating a passion for making visuals memorable and engaging beyond static graphics.
+    </p>
+  </div>
+</section>
+
+<section class="graphics-gallery">
+  <div class="gallery-item">
+    <video src="assets/motion/Chirag_Nike_Commercial_V006.mp4" controls playsinline muted class="gallery-video"></video>
+    <p>
+A sleek and dynamic motion graphics animation showcasing a Nike shoe in a commercial-style presentation. Thishighlights the power of motion graphics in creating visually compelling advertisements.
+    </p>
+  </div>
+  <div class="gallery-item">
+    <video src="assets/motion/Rockstar_Product_Animation_V004.mp4" controls playsinline muted class="gallery-video"></video>
+    <p>
+      Product reveal video with animated particles and dynamic pans, created for an upcoming launch campaign.
+    </p>
+  </div>
+  <div class="gallery-item">
+    <video src="assets/motion/Main_Comp.mp4" controls playsinline muted class="gallery-video"></video>
+    <p>
+      Logo reveal animation featuring dynamic transitions and a modern aesthetic, designed for Chart Chasers.
+    </p>
+  </div>
+  <div class="gallery-item">
+    <video src="assets/motion/Logo_Reveal_Animation_V001.mp4" controls playsinline muted class="gallery-video"></video>
+    <p>
+      Logo reveal animation featuring dynamic transitions and a modern aesthetic, designed for Chirag Studios.
+    </p>
+  </div>
+  <div class="gallery-item">
+    <video src="assets/motion/front.mp4" controls playsinline muted class="gallery-video"></video>
+    <p>
+      Logo reveal animated particles, created for an upcoming launch campaign.
+    </p>
+  </div>
+  <div class="gallery-item">
+    <video src="assets/motion/Hood&Hanger_Logo_Ani_V001.mp4" controls playsinline muted class="gallery-video"></video>
+    <p>
+      Logo animation for a clothing brand, showcasing the product line with stylish transitions and upbeat music.
+    </p>
+  </div>
+  <div class="gallery-item">
+    <video src="assets/motion/3D_Text_Animation_V004.mp4" controls playsinline muted class="gallery-video"></video>
+    <p>
+      3D Logo animation featuring dynamic movements and stylish effects, perfect for modern Logo Reveal.
+    </p>
+  </div>
+  <div class="gallery-item">
+    <video src="assets/motion/3D_HUD_Animation_V004.mp4" controls playsinline muted class="gallery-video"></video>
+    <p>
+      3D HUD animation showcasing a futuristic interface with dynamic elements and smooth transitions.
+    </p>
+  </div>
+  <div class="gallery-item">
+    <video src="assets/motion/before and after motion tracking.mp4" controls playsinline muted class="gallery-video"></video>
+    <p>
+This motion tracking project showcases seamless green screen removal and precise motion tracking. The focus is on accuracy and realism, ensuring the digital elements blend naturally with the live-action footage.    </p>
+  </div>
+   <div class="gallery-item">
+    <video src="assets/motion/wire_removal_001.mp4" controls playsinline muted class="gallery-video"></video>
+    <p>
+This visual effects breakdown demonstrates seamless harness removal, a crucial technique in filmmaking and post-production. By meticulously tracking and compositing, the scene is cleaned up to ensure a natural, unaltered look, making it appear as if the actors were never assisted by rigging.  </div>
+  <!-- Add more gallery-item blocks with different video files -->
+</section>
+
+
+
+<!-- Final Thoughts Block -->
+<section class="final-thoughts-section">
+  <div class="final-thoughts-content">
+    <div class="final-thoughts-left">
+      <button class="final-btn">
+        <span class="final-icon">㊙</span>
+        Final thoughts
+      </button>
+    </div>
+  </div>
+    <div class="final-thoughts-right">
+      <h2>
+        Motion graphics give brands a lively edge bringing ideas to life with movement and energy.
+
+      </h2>
+      <p>
+        These projects celebrate the creative process of animating design for memorable marketing, customer engagement, and digital storytelling across all platforms.
+      </p>
+    </div>
+  </div>
+</section>
+<!-- Footer Section -->
+<footer class="footer">
+  <div class="footer-content">
+    <div class="footer-col footer-contact">
+      <a href="https://mail.google.com/mail/?view=cm&fs=1&to=chiragstudios2727@gmail.com" 
+   target="_blank" 
+   rel="noopener noreferrer" 
+   class="footer-email">
+  <span class="footer-email-dot">●</span>
+  chiragstudios2727@gmail.com
+</a>
+    </div>
+    <div class="footer-col footer-nav">
+      <div class="footer-nav-title">Navigation</div>
+      <a href="index.html">Home</a>
+      <a href="studio.html">Studio</a>
+      <a href="projects.html">Projects</a>
+      <a href="contact.html">Contact</a>
+    </div>
+    <div class="footer-col footer-social">
+      <div class="footer-nav-title">Social</div>
+      <a href="https://www.instagram.com/chirag_studios_/?hl=en" target="_blank" rel="noopener">Instagram ↗</a>
+      <a href="https://www.linkedin.com/in/chirag-rai-77ab23240/" target="_blank" rel="noopener">LinkedIn ↗</a>
+    </div>
+  </div>
+  <div class="footer-brand">
+    <span class="footer-logo">Chirag<span class="footer-r">®</span></span>
+    <span class="footer-studio">Studios</span>
+  </div>
+  <div class="footer-bottom">
+    &copy; 2025 Chirag Studios. All rights reserved.
+  </div>
+</footer>
+<div class="cursor-sphere"></div>
+<!-- ✨ Minimal AI Chatbot -->
+<div id="chatbot-widget" class="chatbot-widget">
+  <div class="chatbot-header">
+    <span>Chirag Studios AI</span>
+    <button id="chatbot-close">×</button>
+  </div>
+  <div id="chatbot-body" class="chatbot-body"></div>
+  <div class="chatbot-input-area">
+    <input id="chatbot-input" type="text" placeholder="Type a message..." />
+    <button id="chatbot-send">➤</button>
+  </div>
+</div>
+
+<!-- Floating button -->
+<button id="chatbot-toggle" class="chatbot-toggle">
+  <img src="assets/icons/chat-gpt.png" alt="Chat" />
+</button>
+<!-- Chatbot teaser bubble -->
+<div id="chatbot-teaser" class="chatbot-teaser">
+  <h4>Chirag Studios AI</h4>
+  <p>Explore Chirag Studios without missing a beat.</p>
+</div>
+  <script src="script.js"></script>
+</body>
+</html>

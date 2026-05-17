@@ -1,0 +1,575 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact | Chirag Studios</title>
+  <link rel="stylesheet" href="styles.css">
+    <link rel="icon" type="image/png" href="assets/fav/favicon-16x16.png" />
+  <style>
+    body {
+  font-family: "Landour", serif;
+  background: #f6f6f6;
+  color: #111;
+  margin: 0;
+}
+
+.contact-section {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 85vh;
+  padding: 0 8vw;
+  gap: 110px;
+}
+
+.contact-panel {
+  flex: 1.1 1 320px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  max-width: 470px;
+  transform: translateY(-100px);
+}
+
+.contact-title {
+  font-size: 4.6rem;
+  font-weight: bold;
+  margin-bottom: 28px;
+  line-height: 1;
+}
+
+.contact-subtitle {
+  font-size: 1.15rem;
+  color: #444;
+  margin-bottom: 10px;
+  max-width: 400px;
+  line-height: 1.5;
+}
+
+.contact-form {
+  flex: 1;
+  min-width: 320px;
+  max-width: 440px;
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+  align-items: flex-start;
+}
+
+.form-field {
+  width: 100%;
+}
+
+input, textarea {
+  width: 100%;
+  font-size: 1.09rem;
+  padding: 16px 12px;
+  border: none;
+  border-bottom: 2px solid #e0e0e0;
+  background: #fff;
+  color: #111;
+  margin-bottom: 8px;
+  font-family: inherit;
+  transition: border-color 0.22s;
+  border-radius: 7px 7px 0 0;
+}
+
+input:focus, textarea:focus {
+  outline: none;
+  border-bottom: 2.5px solid #000;
+}
+
+textarea {
+  min-height: 120px;
+  max-height: 280px;
+}
+
+.form-submit {
+  padding: 13px 32px;
+  background: #111;
+  color: #fff;
+  border: none;
+  border-radius: 30px;
+  font-size: 1.16rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.15s;
+  margin-top: 10px;
+}
+
+.form-submit:hover {
+  background: #333;
+}
+
+.form-legal {
+  font-size: 0.97rem;
+  color: #929292;
+  margin-top: 16px;
+}
+
+.form-legal a {
+  color: #333;
+  text-decoration: underline;
+}
+
+@media (max-width: 1100px) {
+  .contact-section {
+    gap: 44px;
+    padding: 40px 2vw;
+  }
+  .contact-title {
+    font-size: 3.3rem;
+  }
+}
+@media (max-width: 850px) {
+  .contact-section {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 36px;
+    min-height: unset;
+    padding: 36px 4vw;
+  }
+  .contact-title {
+    font-size: 2.3rem;
+  }
+  .contact-panel,
+  .contact-form {
+    max-width: unset;
+    min-width: 0;
+  }
+}
+@media (max-width: 750px) {
+  .contact-section {
+    flex-direction: column;
+    align-items: stretch;
+    justify-content: flex-start;
+    gap: 28px;
+    min-height: auto;
+    padding: 24px 4vw 36px 4vw;
+  }
+  .contact-panel,
+  .contact-form {
+    max-width: unset;
+    min-width: 0;
+  }
+}
+.success-modal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(15, 15, 15, 0.6);
+  backdrop-filter: blur(14px);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 9999;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.25s ease-in-out; /* smoother, faster entry */
+}
+
+.success-content {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 20px;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.3);
+  text-align: center;
+  color: #fff;
+  padding: 40px 32px;
+  width: 90%;
+  max-width: 420px;
+  font-family: "Landour", serif;
+  transform: translateY(12px);
+  opacity: 0;
+  transition: all 0.35s ease;
+}
+.success-modal.active {
+  opacity: 1;
+  pointer-events: auto;
+}
+.success-modal.active .success-content {
+  transform: translateY(0);
+  opacity: 1;
+}
+.success-content h2 {
+  margin: 18px 0 8px;
+  font-size: 1.8rem;
+  font-weight: 600;
+}
+
+.success-content p {
+  color: #cfcfcf;
+  font-size: 1rem;
+  margin-bottom: 24px;
+}
+
+.success-logo {
+  width: 70px;
+  opacity: 0.9;
+}
+
+.success-content button {
+  background: #fff;
+  color: #000;
+  border: none;
+  border-radius: 25px;
+  padding: 10px 28px;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.success-content button:hover {
+  background: #f0f0f0;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* === Fix Chatbot Alignment (Studio Page Only) === */
+.chatbot-toggle {
+  position: fixed !important;
+  bottom: 25px !important;
+  right: 25px !important;
+  z-index: 9999 !important;
+  transform: none !important;
+}
+
+.chatbot-widget {
+  position: fixed !important;
+  bottom: 100px !important;
+  right: 25px !important;
+  z-index: 9998 !important;
+  transform: none !important;
+}
+/* Eyes Follow Cursor */
+.eyes-container {
+  display: flex;
+  gap: 22px;
+  margin-bottom: 26px;
+  position: relative;
+  transform: translateY(12px);
+}
+
+.eye {
+  width: 62px;
+  height: 62px;
+  background: #fff;
+  border-radius: 50%;
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+  border: 3px solid #000;
+}
+
+.pupil {
+  width: 24px;
+  height: 24px;
+  background: #000;
+  border-radius: 50%;
+  position: absolute;
+  transition: transform 0.09s linear;
+}
+/* Desktop spacing adjustment */
+.contact-panel {
+  margin-top: 80px;
+}
+
+/* Tablet */
+@media (max-width: 1000px) {
+  .contact-panel {
+    margin-top: 100px;
+  }
+}
+
+/* Mobile */
+@media (max-width: 700px) {
+  .contact-panel {
+    margin-top: 120px;
+  }
+}
+
+/* Small phones */
+@media (max-width: 480px) {
+  .contact-panel {
+    margin-top: 0px;
+  }
+}
+/* Small phones fix – iPhone SE, 12 Mini, etc */
+@media (max-width: 480px) {
+
+  /* Push section content down properly */
+  .contact-section {
+    padding-top: 140px; /* Adjust distance from navbar */
+    gap: 18px;
+  }
+
+  .contact-panel {
+    margin-top: 0;
+    align-items: center;
+    text-align: center;
+  }
+
+  .eyes-container {
+    margin-top: 10px;
+    margin-bottom: 14px;
+    transform: translateY(0);
+  }
+
+  .contact-title {
+    font-size: 2.1rem;
+  }
+
+  .contact-form {
+    margin-top: 0;
+    width: 100%;
+    max-width: 100%;
+  }
+
+  input, textarea {
+    font-size: 1rem;
+    padding: 14px 10px;
+  }
+
+  .form-submit {
+    width: 100%;
+    font-size: 1.05rem;
+  }
+
+  /* Fix toast positioning */
+  .toast {
+    right: 10px;
+    left: 10px;
+    bottom: 20px;
+    font-size: 0.92rem;
+    padding: 16px;
+  }
+}
+
+/* Toast Notification */
+.toast {
+  position: fixed;
+  bottom: 130px;
+  right: 30px;
+  background: #111;
+  color: #fff;
+  padding: 18px 26px;
+  border-radius: 14px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  font-family:"Landour", serif;
+  box-shadow: 0 6px 28px rgba(0,0,0,0.28);
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(20px);
+  transition: opacity 0.35s ease, transform 0.35s ease;
+  z-index: 999999;
+}
+
+.toast.show {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translateY(0);
+}
+
+.toast-icon {
+  font-size: 1.3rem;
+  background: #19d67c;
+  color: #000;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.toast-text p {
+  margin: 2px 0 0 0;
+  font-size: 0.9rem;
+  color: #d6d6d6;
+}
+
+  </style>
+</head>
+<body>
+  <!-- Navbar -->
+  <header class="navbar">
+    <div class="logo">
+      <a href="index.html">
+      <img src="assets/Chirag_logo_W.png" alt="Chirag Studios Logo">
+    </a>
+  </div>
+    <nav>
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="studio.html">Studio</a></li>
+        <li><a href="projects.html">Projects</a></li>
+
+      </ul>
+    </nav>
+    <a href="contact.html" class="btn get-started">Contact</a>
+    <div class="menu-toggle" id="menu-toggle">&#9776;</div>
+  </header>
+<!-- Mobile Menu Overlay -->
+<div id="mobile-menu" aria-hidden="true">
+  <div class="mobile-menu-content">
+    <button id="close-menu" class="close-btn">×</button>
+    <ul>
+      <li><a href="index.html">Home</a></li>
+      <li><a href="studio.html">Studio</a></li>
+      <li><a href="projects.html">Projects</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+  </div>
+</div>
+  <!-- Main Content -->
+    <section class="contact-section">
+    <div class="contact-panel">
+      <div class="eyes-container">
+  <div class="eye">
+    <div class="pupil"></div>
+  </div>
+  <div class="eye">
+    <div class="pupil"></div>
+  </div>
+</div>
+
+      <h1 class="contact-title">Get in touch.</h1>
+      <div class="contact-subtitle">
+        <strong>Have a project in mind?</strong> Reach out to us, and we'll discuss the best way to move forward.
+      </div>
+    </div>
+    <form class="contact-form" action="https://script.google.com/macros/s/AKfycbyki_wtixL3JFMsJeFs0BHYyZ7Ft1uKQyMlVdY1vr-Zjj-dxFBhJLZ9nEjf_cCt5ouHYg/exec" method="POST">
+      <div class="form-field">
+        <input type="text" name="name" placeholder="Your name *" required>
+      </div>
+      <div class="form-field">
+        <input type="email" name="email" placeholder="Email *" required>
+      </div>
+      <div class="form-field">
+        <textarea name="message" placeholder="Your message" required></textarea>
+      </div>
+      <button class="form-submit" type="submit">Submit</button>
+      <div class="form-legal">
+        Please note: Your contact details are only used for communication regarding your inquiry.
+      </div>
+      <div id="toast" class="toast">
+  <span class="toast-icon">✔</span>
+  <div class="toast-text">
+    <strong>Success! Your message has been sent</strong>
+    <p>We’ll get back to you shortly.</p>
+  </div>
+</div>
+    </form>
+  </section>
+
+  <!-- Footer Section -->
+<footer class="footer">
+  <div class="footer-content">
+    <div class="footer-col footer-contact">
+      <a href="https://mail.google.com/mail/?view=cm&fs=1&to=chiragstudios2727@gmail.com" 
+   target="_blank" 
+   rel="noopener noreferrer" 
+   class="footer-email">
+  <span class="footer-email-dot">●</span>
+  chiragstudios2727@gmail.com
+</a>
+    </div>
+    <div class="footer-col footer-nav">
+      <div class="footer-nav-title">Navigation</div>
+      <a href="index.html">Home</a>
+      <a href="studio.html">Studio</a>
+      <a href="projects.html">Projects</a>
+      <a href="contact.html">Contact</a>
+    </div>
+    <div class="footer-col footer-social">
+      <div class="footer-nav-title">Social</div>
+      <a href="https://www.instagram.com/chirag_studios_/?hl=en" target="_blank" rel="noopener">Instagram ↗</a>
+      <a href="https://www.linkedin.com/in/chirag-rai-77ab23240/" target="_blank" rel="noopener">LinkedIn ↗</a>
+    </div>
+  </div>
+  <div class="footer-brand">
+    <span class="footer-logo">Chirag<span class="footer-r">®</span></span>
+    <span class="footer-studio">Studios</span>
+  </div>
+  <div class="footer-bottom">
+    &copy; 2025 Chirag Studios. All rights reserved.
+  </div>
+</footer>
+<div class="cursor-sphere"></div>
+<div id="success-modal" class="success-modal">
+  <div class="success-content">
+    <img src="assets/Chirag_logo_W.png" alt="Logo" class="success-logo">
+    <h2>Message Sent!</h2>
+    <p>Thank you for contacting Chirag Studios. We'll get back to you shortly.</p>
+  </div>
+</div>
+<!-- ✨ Minimal AI Chatbot -->
+<div id="chatbot-widget" class="chatbot-widget">
+  <div class="chatbot-header">
+    <span>Chirag Studios AI</span>
+    <button id="chatbot-close">×</button>
+  </div>
+  <div id="chatbot-body" class="chatbot-body"></div>
+  <div class="chatbot-input-area">
+    <input id="chatbot-input" type="text" placeholder="Type a message..." />
+    <button id="chatbot-send">➤</button>
+  </div>
+</div>
+
+<!-- Floating button -->
+<button id="chatbot-toggle" class="chatbot-toggle">
+  <img src="assets/icons/chat-gpt.png" alt="Chat" />
+</button>
+<!-- Chatbot teaser bubble -->
+<div id="chatbot-teaser" class="chatbot-teaser">
+  <h4>Chirag Studios AI</h4>
+  <p>Explore Chirag Studios without missing a beat.</p>
+</div>
+  <script src="script.js"></script>
+<script>
+ const form = document.querySelector(".contact-form");
+const toast = document.getElementById("toast");
+const cursor = document.querySelector(".cursor-sphere");
+
+form.addEventListener("submit", (e) => {
+  e.preventDefault();
+
+  fetch(form.action, {
+    method: "POST",
+    body: new FormData(form),
+  })
+    .then(() => {
+      showToast();
+      form.reset();
+
+      if (cursor) cursor.style.display = "none";
+      setTimeout(() => {
+        if (cursor) cursor.style.display = "block";
+      }, 2000);
+    })
+    .catch((err) => {
+      console.error("Submission failed:", err);
+    });
+});
+
+function showToast() {
+  toast.classList.add("show");
+  setTimeout(() => {
+    toast.classList.remove("show");
+  }, 3000);
+}
+
+</script>
+</body>
+</html>

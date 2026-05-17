@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>404 | Chirag Studios</title>
+
+<link rel="stylesheet" href="styles.css" />
+
+<style>
+/* ==========================
+   CHIRAG STUDIOS – 404 PAGE
+========================== */
+
+.cs-404 {
+  position: relative;
+  min-height: 100vh;
+  background: #f3f3f3a8;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 120px 20px;
+  overflow: hidden;
+}
+
+/* Subtle grain overlay */
+.cs-404::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: url("https://www.transparenttextures.com/patterns/asfalt-light.png");
+  opacity: 0.15;
+  pointer-events: none;
+}
+
+/* Large faded background number */
+.cs-404-bg-number {
+  position: absolute;
+  font-size: 22vw;
+  font-weight: 700;
+  color: rgba(0,0,0,0.03);
+  letter-spacing: 10px;
+  user-select: none;
+  pointer-events: none;
+}
+
+/* Glass card */
+.cs-404-card {
+  position: relative;
+  background: rgba(255,255,255,0.6);
+  backdrop-filter: blur(20px) saturate(180%);
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
+  border-radius: 30px;
+  padding: 70px 90px;
+  text-align: center;
+  box-shadow: 0 30px 80px rgba(0,0,0,0.08);
+  max-width: 750px;
+  transition: transform 0.25s ease;
+  animation: fadeUp 0.8s ease forwards;
+  opacity: 0;
+  transform: translateY(30px);
+}
+
+@keyframes fadeUp {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Title */
+.cs-404-title {
+  font-family: "Landour", serif;
+  font-size: 2.2rem;
+  margin-bottom: 20px;
+  color: #111;
+}
+
+/* Description */
+.cs-404-text {
+  font-size: 1rem;
+  color: #666;
+  margin-bottom: 40px;
+  line-height: 1.6;
+  max-width: 500px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* Buttons */
+.cs-404-actions {
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .cs-404-card {
+    padding: 50px 30px;
+  }
+
+  .cs-404-title {
+    font-size: 1.8rem;
+  }
+}
+
+.cursor,
+.cursor-follower {
+  position: fixed;
+  top: 0;
+  left: 0;
+  pointer-events: none;
+  border-radius: 50%;
+  z-index: 9999;
+}
+
+.cursor {
+  width: 8px;
+  height: 8px;
+  background: #111;
+  transform: translate(-50%, -50%);
+}
+
+.cursor-follower {
+  width: 30px;
+  height: 30px;
+  border: 1px solid #111;
+  transform: translate(-50%, -50%);
+  transition: transform 0.15s ease;
+}
+</style>
+</head>
+
+<body>
+<div class="cursor"></div>
+<div class="cursor-follower"></div>
+<!-- Keep your SAME Navbar here if needed -->
+
+<section class="cs-404">
+
+  <div class="cs-404-bg-number" id="errorCode"></div>
+
+  <div class="cs-404-card" id="tiltCard">
+    <h2 class="cs-404-title" id="errorTitle"></h2>
+
+    <p class="cs-404-text" id="errorText"></p>
+
+    <div class="cs-404-actions" id="errorButtons"></div>
+  </div>
+
+</section>
+
+<script>
+/* ==========================
+   EDITABLE 404 CONTENT
+========================== */
+
+const errorContent = {
+  code: "404",
+  title: "This page drifted out of frame.",
+  description:
+    "The content you're looking for may have been moved, renamed, or simply doesn't exist in this timeline.",
+  buttons: [
+    {
+      text: "Return Home",
+      link: "index.html",
+      class: "btn black"
+    },
+    {
+      text: "View Projects",
+      link: "projects.html",
+      class: "btn white"
+    }
+  ]
+};
+
+/* Inject Content */
+
+document.getElementById("errorCode").textContent = errorContent.code;
+document.getElementById("errorTitle").textContent = errorContent.title;
+document.getElementById("errorText").textContent = errorContent.description;
+
+const buttonContainer = document.getElementById("errorButtons");
+
+errorContent.buttons.forEach(btn => {
+  const a = document.createElement("a");
+  a.href = btn.link;
+  a.textContent = btn.text;
+  a.className = btn.class;
+  buttonContainer.appendChild(a);
+});
+
+/* ==========================
+   Subtle Tilt Effect
+========================== */
+
+const tiltCard = document.getElementById("tiltCard");
+
+document.addEventListener("mousemove", (e) => {
+  const { innerWidth, innerHeight } = window;
+
+  const xRotation = ((e.clientY - innerHeight / 2) / innerHeight) * 5;
+  const yRotation = ((e.clientX - innerWidth / 2) / innerWidth) * -5;
+
+  tiltCard.style.transform =
+    `rotateX(${xRotation}deg) rotateY(${yRotation}deg)`;
+});
+
+document.addEventListener("mouseleave", () => {
+  tiltCard.style.transform = `rotateX(0) rotateY(0)`;
+});
+
+/* Custom Cursor */
+
+const cursor = document.querySelector(".cursor");
+const follower = document.querySelector(".cursor-follower");
+
+document.addEventListener("mousemove", (e) => {
+  cursor.style.top = e.clientY + "px";
+  cursor.style.left = e.clientX + "px";
+
+  follower.style.top = e.clientY + "px";
+  follower.style.left = e.clientX + "px";
+});
+</script>
+
+</body>
+</html>

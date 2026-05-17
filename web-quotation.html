@@ -1,0 +1,596 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>website Design Quotation | Chirag Studios</title>
+    <link rel="icon" type="image/png" href="assets/fav/favicon-16x16.png" />
+    <link rel="stylesheet" href="styles.css">
+    <style>
+/* === Scoped Glassy Quotation Design (Won’t Affect Navbar or Footer) === */
+
+.quotation-section {
+  min-height: 85vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 7rem 1rem 5rem;
+  background: #000000;
+  color: #fff;
+  font-family: 'Landour', sans-serif;
+}
+
+/* Glassy Card */
+.quotation-section .quotation-card {
+  background: rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(25px) saturate(180%);
+  border: 1px solid rgba(255, 255, 255, 0.44);
+  border-radius: 28px;
+  padding: 3rem 3.2rem;
+  max-width: 620px;
+  width: 90%;
+  text-align: center;
+  box-shadow: 0 10px 40px rgba(27, 27, 27, 0.35);
+  transition: all 0.4s ease;
+}
+
+/* Stepper Layout */
+.quotation-section .steps {
+  display: flex;
+  justify-content: space-between;
+  position: relative;
+  width: 100%;
+  max-width: 330px;
+  margin: 0 auto 2rem;
+}
+
+.quotation-section .step-line {
+  position: absolute;
+  top: 19px;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: rgba(255, 255, 255, 0.113);
+}
+
+.quotation-section .step {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.32);
+  color: rgba(255, 255, 255, 0.6);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 600;
+  transition: 0.3s ease;
+  box-shadow: inset 0 0 10px rgba(255, 255, 255, 0.05);
+  z-index: 2;
+}
+
+.quotation-section .step.active {
+  background: linear-gradient(135deg, #f7f7f7, #272727);
+  color: #fff;
+  transform: scale(1.1);
+  box-shadow: 0 0 10px rgba(255, 255, 255, 0.4);
+}
+
+/* Step Content */
+.quotation-section .step-content {
+  display: none;
+  opacity: 0;
+  transform: translateY(20px);
+  transition: all 0.5s ease;
+}
+
+.quotation-section .step-content.active {
+  display: block;
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.quotation-section .step-content h2 {
+  font-weight: 800;
+  font-size: 1.6rem;
+  margin-bottom: 0.6rem;
+  background: linear-gradient(90deg, #ffffff, #272727);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.quotation-section .step-content p {
+  font-size: 0.95rem;
+  opacity: 0.8;
+  margin-bottom: 1.5rem;
+}
+
+/* === Step 2 - MCQ Style Options === */
+.quotation-section .service-options {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+  margin-top: 1.5rem;
+  width: 100%;
+}
+
+.quotation-section .option {
+  width: 80%;
+  max-width: 320px;
+  text-align: center;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 30px;
+  padding: 0.8rem 1.2rem;
+  color: #e5e5e5;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.35s ease;
+  backdrop-filter: blur(12px);
+  font-size: 1rem;
+}
+
+.quotation-section .option:hover {
+  background: rgba(255, 255, 255, 0.15);
+  transform: translateY(-2px);
+}
+
+.quotation-section .option.selected {
+  background: linear-gradient(135deg, #ffffff, #272727);
+  color: #fff;
+  box-shadow: 0 0 15px rgba(255, 255, 255, 0.4);
+  border-color: transparent;
+}
+
+
+/* Input */
+.quotation-section input[type="email"] {
+  padding: 0.75rem 1rem;
+  width: 80%;
+  border-radius: 25px;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  background: rgba(255, 255, 255, 0.07);
+  color: #fff;
+  outline: none;
+  font-family: 'Landour', sans-serif;
+  font-size: 1rem;
+  transition: 0.3s ease;
+}
+
+.quotation-section input[type="email"]:focus {
+  border-color: #ffffff;
+  background: rgba(255, 255, 255, 0.12);
+  box-shadow: 0 0 10px rgba(255, 255, 255, 0.4);
+}
+
+/* Buttons (Scoped) */
+.quotation-section .btn {
+  background: rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 30px;
+  color: #fff;
+  font-weight: 600;
+  padding: 0.6rem 1.6rem;
+  margin-top: 1.5rem;
+  cursor: pointer;
+  transition: all 0.35s ease;
+  font-family: 'Landour', sans-serif;
+}
+
+.quotation-section .btn:hover {
+  background: linear-gradient(135deg, #ffffff, #272727);
+  border: none;
+  transform: translateY(-2px);
+  box-shadow: 0 5px 20px rgba(255, 255, 255, 0.3);
+}
+
+/* Success */
+.quotation-section .success {
+  color: #5bfe5b;
+  font-weight: 600;
+  margin-top: 1rem;
+}
+
+/* Responsive */
+@media (max-width: 600px) {
+  .quotation-section .quotation-card {
+    padding: 2rem 1.4rem;
+    border-radius: 20px;
+  }
+  .quotation-section .step {
+    width: 34px;
+    height: 34px;
+  }
+}
+
+/* === Button row (for Next + Back) === */
+.btn-row {
+  display: flex;
+  justify-content: center;
+  gap: 1rem;
+  margin-top: 1.5rem;
+}
+
+/* Back button style (glassy but subtle) */
+.back-btn {
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  color: #fff;
+  border-radius: 25px;
+  padding: 0.6rem 1.5rem;
+  font-family: 'Landour', sans-serif;
+  font-weight: 600;
+  transition: 0.3s ease;
+  cursor: pointer;
+  backdrop-filter: blur(10px);
+}
+
+.back-btn:hover {
+  background: rgba(255, 255, 255, 0.2);
+  transform: translateY(-2px);
+}
+/* === Perfect Animated Gradient Border (Glassy Quotation Card) === */
+.quotation-card {
+  position: relative;
+  border-radius: 28px;
+  background: rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(25px) saturate(180%);
+  overflow: hidden;
+  border: none;
+  z-index: 1;
+}
+
+/* Animated gradient border */
+.quotation-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  padding: 2px; /* Border thickness */
+  border-radius: inherit;
+  background: linear-gradient(
+    90deg,
+    #ffffff,
+    #000000,
+    #ffffff,
+    #000000,
+    #ffffff,
+    #000000
+  );
+  background-size: 300% 100%;
+  animation: appleBorder 6s linear infinite;
+  -webkit-mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  z-index: 0;
+}
+
+/* Inner glass layer */
+.quotation-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: rgba(255, 255, 255, 0.05);
+  z-index: 1;
+}
+
+/* Keep content above */
+.quotation-card > * {
+  position: relative;
+  z-index: 2;
+}
+
+/* Gradient animation (side-to-side motion) */
+@keyframes appleBorder {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+/* Inline validation message */
+.validation-msg {
+  color: #ff6666;
+  font-size: 0.9rem;
+  margin-top: 0.8rem;
+  font-weight: 500;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.validation-msg.show {
+  opacity: 1;
+}
+/* Inline validation message (glassy subtle alert) */
+.validation-msg {
+  background: rgba(255, 0, 0, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  color: #ff7b7b;
+  font-size: 0.9rem;
+  margin-top: 0.9rem;
+  padding: 0.5rem 1rem;
+  border-radius: 20px;
+  font-weight: 500;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  width: fit-content;
+  margin-left: auto;
+  margin-right: auto;
+  backdrop-filter: blur(10px);
+}
+
+.validation-msg.show {
+  opacity: 1;
+}
+
+</style>
+</head>
+<body>
+
+  <!-- Navbar -->
+  <header class="navbar">
+    <div class="logo">
+      <a href="index.html">
+      <img src="assets/Chirag_logo_W.png" alt="Chirag Studios Logo">
+    </a>
+  </div>
+    <nav>
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="studio.html">Studio</a></li>
+        <li><a href="projects.html">Projects</a></li>
+      </ul>
+    </nav>
+    <a href="contact.html" class="btn get-started">Contact</a>
+    <div class="menu-toggle" id="menu-toggle">&#9776;</div>
+  </header>
+<!-- Mobile Menu Overlay -->
+<div id="mobile-menu" aria-hidden="true">
+  <div class="mobile-menu-content">
+    <button id="close-menu" class="close-btn">×</button>
+    <ul>
+      <li><a href="index.html">Home</a></li>
+      <li><a href="studio.html">Studio</a></li>
+      <li><a href="projects.html">Projects</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+  </div>
+</div>
+
+<main class="quotation-section">
+  <div class="quotation-card">
+    <div class="steps">
+      <div class="step active">1</div>
+      <div class="step">2</div>
+      <div class="step">3</div>
+      <div class="step">4</div>
+      <div class="step-line"></div>
+    </div>
+
+    <!-- Step 1 -->
+    <div class="step-content active">
+      <h2>Welcome to Chirag Studios</h2>
+      <p>Let’s get you a rough website Design quotation in just a few quick steps.</p>
+      <button class="btn next-btn">Start ➜</button>
+    </div>
+
+    <!-- Step 2 -->
+<div class="step-content">
+  <h2>Choose a Service</h2>
+  <p>Select what you need:</p>
+  <div class="service-options">
+    <div class="option">Website Design (FIGMA)</div>
+    <div class="option">Front End Development (HTML/CSS/JS)</div>
+  </div>
+  <div class="btn-row">
+    <button class="btn back-btn">⬅ Back</button>
+    <button class="btn next-btn">Next ➜</button>
+  </div>
+</div>
+
+
+    <!-- Step 3 -->
+    <div class="step-content">
+      <h2>Enter Your Email</h2>
+      <p>We’ll send your rough quotation directly to your inbox.</p>
+      <input type="email" id="email" placeholder="Enter your email" required />
+      <div class="btn-row">
+    <button class="btn back-btn">⬅ Back</button>
+    <button class="btn send-btn">Send Quotation 💌</button>
+  </div>
+    </div>
+
+    <!-- Step 4 -->
+    <div class="step-content">
+      <h2>Quotation Sent!</h2>
+      <p class="success">Thank you! Your rough quotation has been sent successfully.</p>
+      <p>We’ll get in touch soon for more details.</p>
+      <a href="index.html" class="btn">Back to Home</a>
+    </div>
+  </div>
+</main>
+
+
+<footer class="footer">
+  <div class="footer-content">
+    <div class="footer-col footer-contact">
+      <a href="https://mail.google.com/mail/?view=cm&fs=1&to=chiragstudios2727@gmail.com" 
+   target="_blank" 
+   rel="noopener noreferrer" 
+   class="footer-email">
+  <span class="footer-email-dot">●</span>
+  chiragstudios2727@gmail.com
+</a>
+
+    </div>
+    <div class="footer-col footer-nav">
+      <div class="footer-nav-title">Navigation</div>
+      <a href="index.html">Home</a>
+      <a href="studio.html">Studio</a>
+      <a href="projects.html">Projects</a>
+      <a href="contact.html">Contact</a>
+    </div>
+    <div class="footer-col footer-social">
+      <div class="footer-nav-title">Social</div>
+      <a href="https://www.instagram.com/chirag_studios_/?hl=en" target="_blank" rel="noopener">Instagram ↗</a>
+      <a href="https://www.linkedin.com/in/chirag-rai-77ab23240/" target="_blank" rel="noopener">LinkedIn ↗</a>
+    </div>
+  </div>
+  <div class="footer-brand">
+    <span class="footer-logo">Chirag<span class="footer-r">®</span></span>
+    <span class="footer-studio">Studios</span>
+  </div>
+  <div class="footer-bottom">
+    &copy; 2025 Chirag Studios. All rights reserved.
+  </div>
+</footer>
+<div class="cursor-sphere"><span class="cursor-text"></span></div>
+<!-- ✨ Minimal AI Chatbot -->
+<div id="chatbot-widget" class="chatbot-widget">
+  <div class="chatbot-header">
+    <span>Chirag Studios AI</span>
+    <button id="chatbot-close">×</button>
+  </div>
+  <div id="chatbot-body" class="chatbot-body"></div>
+  <div class="chatbot-input-area">
+    <input id="chatbot-input" type="text" placeholder="Type a message..." />
+    <button id="chatbot-send">➤</button>
+  </div>
+</div>
+
+<!-- Floating button -->
+<button id="chatbot-toggle" class="chatbot-toggle">
+  <img src="assets/icons/chat-gpt.png" alt="Chat" />
+</button>
+<!-- Chatbot teaser bubble -->
+<div id="chatbot-teaser" class="chatbot-teaser">
+  <h4>Chirag Studios AI</h4>
+  <p>Explore Chirag Studios without missing a beat.</p>
+</div>
+<script src="script.js"></script>
+<script>
+const steps = document.querySelectorAll('.step');
+const contents = document.querySelectorAll('.step-content');
+const nextBtns = document.querySelectorAll('.next-btn');
+const backBtns = document.querySelectorAll('.back-btn');
+const sendBtn = document.querySelector('.send-btn');
+const options = document.querySelectorAll('.option');
+
+let current = 0;
+let selectedService = "";
+
+/* === Step 2 Validation Message === */
+const step2 = contents[1];
+let serviceValidation = document.createElement("div");
+serviceValidation.classList.add("validation-msg");
+serviceValidation.textContent = "Please select a service before continuing.";
+step2.appendChild(serviceValidation);
+
+/* === Step 3 Validation Message === */
+const step3 = contents[2];
+let emailValidation = document.createElement("div");
+emailValidation.classList.add("validation-msg");
+emailValidation.textContent = "Please enter a valid email address.";
+step3.appendChild(emailValidation);
+
+/* === Option Selection === */
+options.forEach(opt => {
+  opt.addEventListener("click", () => {
+    options.forEach(o => o.classList.remove("selected"));
+    opt.classList.add("selected");
+    selectedService = opt.textContent;
+    serviceValidation.classList.remove("show"); // Hide validation when selected
+  });
+});
+
+/* === Next Buttons === */
+nextBtns.forEach(btn => {
+  btn.addEventListener("click", () => {
+    // Step 2 Validation
+    if (current === 1 && !selectedService) {
+      serviceValidation.classList.add("show");
+      return;
+    }
+
+    // Step 3 Email Validation
+    if (current === 2) {
+      const email = document.getElementById("email").value.trim();
+      const validEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+      if (!validEmail.test(email)) {
+        emailValidation.classList.add("show");
+        return;
+      } else {
+        emailValidation.classList.remove("show");
+      }
+    }
+
+    // Move Forward
+    if (current < steps.length - 1) {
+      steps[current].classList.remove("active");
+      contents[current].classList.remove("active");
+      current++;
+      steps[current].classList.add("active");
+      contents[current].classList.add("active");
+    }
+  });
+});
+
+/* === Back Buttons === */
+backBtns.forEach(btn => {
+  btn.addEventListener("click", () => {
+    if (current > 0) {
+      steps[current].classList.remove("active");
+      contents[current].classList.remove("active");
+      current--;
+      steps[current].classList.add("active");
+      contents[current].classList.add("active");
+      serviceValidation.classList.remove("show");
+      emailValidation.classList.remove("show");
+    }
+  });
+});
+
+/* === Send Button === */
+sendBtn.addEventListener("click", () => {
+  const email = document.getElementById("email").value.trim();
+  const validEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+  if (!selectedService) {
+    serviceValidation.classList.add("show");
+    return;
+  }
+
+  if (!validEmail.test(email)) {
+    emailValidation.classList.add("show");
+    return;
+  }
+
+  // Send Email via Google Apps Script
+  fetch("https://script.google.com/macros/s/AKfycbxQU9aqh9jYvml17PMC8MQczJe_30VpLffvsOEUkJDys3ys5CcuDETqbstvoMY5I6h7/exec", {
+    method: "POST",
+    mode: "no-cors",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ email, service: selectedService })
+  });
+
+  // Proceed to success step
+  steps[current].classList.remove("active");
+  contents[current].classList.remove("active");
+  current++;
+  steps[current].classList.add("active");
+  contents[current].classList.add("active");
+});
+
+</script>
+
+
+</body>
+</html>
